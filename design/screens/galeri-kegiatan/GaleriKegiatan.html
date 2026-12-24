@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri Kegiatan — Portal Kampus Cabang</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header & Navigasi Utama -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1240px] mx-auto px-gutter-md lg:px-gutter-lg h-20 flex items-center justify-between gap-gutter-md lg:gap-gutter-lg">
+        <a href="#beranda" class="flex items-center gap-gutter-sm lg:gap-gutter-md min-w-0">
+          <div class="w-10 h-10 lg:w-11 lg:h-11 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" style="font-size: 24px;" aria-hidden="true">account_balance</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-tight truncate">Portal Kampus Cabang</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Institusi Pendidikan Tinggi · Proyek 33</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-md xl:gap-gutter-lg">
+          <a href="#beranda" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change px-gutter-xs py-gutter-xs">Beranda</a>
+          <a href="#profil" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change px-gutter-xs py-gutter-xs">Profil Kampus</a>
+          <a href="#prodi" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change px-gutter-xs py-gutter-xs">Program Studi</a>
+          <a href="#galeri" aria-current="page" class="font-label text-label-lg text-light-primary bg-light-secondary-container/60 px-gutter-sm py-gutter-xs rounded">Galeri Kegiatan</a>
+          <a href="#berita" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change px-gutter-xs py-gutter-xs">Berita</a>
+          <a href="#pengumuman" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change px-gutter-xs py-gutter-xs">Pengumuman</a>
+          <a href="#fasilitas" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change px-gutter-xs py-gutter-xs">Fasilitas</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-secondary -->
+          <a
+            href="#admin"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg" class="hidden sm:inline">Portal Admin</span>
+          </a>
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-label="Buka menu navigasi"
+            class="lg:hidden w-10 h-10 rounded border border-light-outline-variant flex items-center justify-center text-light-primary hover:bg-light-surface-container"
+          >
+            <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile -->
+      <nav id="mobile-nav" aria-label="Navigasi Mobile" class="hidden lg:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-md flex-col gap-gutter-xs">
+        <a href="#beranda" class="px-gutter-sm py-gutter-xs rounded font-label text-label-lg text-light-on-surface-variant">Beranda</a>
+        <a href="#profil" class="px-gutter-sm py-gutter-xs rounded font-label text-label-lg text-light-on-surface-variant">Profil Kampus</a>
+        <a href="#prodi" class="px-gutter-sm py-gutter-xs rounded font-label text-label-lg text-light-on-surface-variant">Program Studi</a>
+        <a href="#galeri" class="px-gutter-sm py-gutter-xs rounded bg-light-secondary-container/60 font-label text-label-lg text-light-primary">Galeri Kegiatan</a>
+        <a href="#berita" class="px-gutter-sm py-gutter-xs rounded font-label text-label-lg text-light-on-surface-variant">Berita</a>
+        <a href="#pengumuman" class="px-gutter-sm py-gutter-xs rounded font-label text-label-lg text-light-on-surface-variant">Pengumuman</a>
+        <a href="#fasilitas" class="px-gutter-sm py-gutter-xs rounded font-label text-label-lg text-light-on-surface-variant">Fasilitas</a>
+      </nav>
+    </header>
+
+    <main id="galeri" class="flex-1">
+      <!-- Banner Judul Halaman -->
+      <section class="bg-light-primary text-light-on-primary">
+        <div class="max-w-[1240px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section flex flex-col gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-primary-container">
+            <a href="#beranda" class="hover:underline">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-light-on-primary">Galeri Kegiatan</span>
+          </div>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance max-w-3xl">
+            Galeri Kegiatan Kampus Cabang
+          </h1>
+          <p class="font-body text-body-lg text-light-on-primary-container max-w-2xl text-pretty">
+            Dokumentasi resmi kegiatan akademik, wisuda, riset terapan mahasiswa, serta aktivitas kemahasiswaan di lingkungan Kampus Cabang.
+          </p>
+        </div>
+      </section>
+
+      <!-- Filter Kategori & Grid Galeri Konsisten -->
+      <section class="py-section bg-light-surface">
+        <div class="max-w-[1240px] mx-auto px-gutter-md lg:px-gutter-lg flex flex-col gap-gutter-xl">
+          <!-- Bar Filter Kategori -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter kategori galeri">
+              <button type="button" data-filter="Semua" class="gallery-filter-btn px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Semua Kegiatan</button>
+              <button type="button" data-filter="Akademik" class="gallery-filter-btn px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary font-label text-label-md">Akademik</button>
+              <button type="button" data-filter="Riset &amp; Inovasi" class="gallery-filter-btn px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary font-label text-label-md">Riset &amp; Inovasi</button>
+              <button type="button" data-filter="Kemahasiswaan" class="gallery-filter-btn px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary font-label text-label-md">Kemahasiswaan</button>
+            </div>
+            <span id="gallery-count" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Menampilkan 6 dokumentasi</span>
+          </div>
+
+          <!-- Grid 3 Kolom Konsisten (aspect-[4/3]) -->
+          <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+            <!-- Item 1 -->
+            <article class="gallery-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col" data-category="Akademik" data-title="Seminar Nasional Teknologi Terapan 2026" data-date="18 Des 2026" data-img="../../images/berita_seminar.jpg" data-desc="Forum ilmiah tahunan yang menghadirkan pembicara industri dan akademisi membahas transformasi digital serta kecerdasan buatan terapan di Auditorium Utama.">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <img src="../../images/berita_seminar.jpg" alt="Seminar Nasional Teknologi Terapan 2026" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Akademik</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">18 Des 2026</span>
+                  </div>
+                  <h2 class="font-title text-title-md text-light-on-surface text-balance pt-gutter-xs">Seminar Nasional Teknologi Terapan 2026</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Forum ilmiah tahunan bersama praktisi industri dan dosen di Auditorium Utama.</p>
+                </div>
+                <button type="button" class="btn-open-lightbox inline-flex items-center gap-gutter-xs text-light-primary font-label text-label-lg hover:underline self-start">
+                  <span>Lihat Detail</span>
+                  <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">zoom_in</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Item 2 -->
+            <article class="gallery-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col" data-category="Akademik" data-title="Wisuda Sarjana dan Diploma Angkatan XVI" data-date="05 Des 2026" data-img="../../images/galeri_wisuda.jpg" data-desc="Pengukuhan 340 lulusan program sarjana dan diploma Kampus Cabang dalam rapat senat terbuka yang dihadiri pimpinan universitas serta orang tua wisudawan.">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <img src="../../images/galeri_wisuda.jpg" alt="Wisuda Sarjana dan Diploma Angkatan XVI" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Akademik</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">05 Des 2026</span>
+                  </div>
+                  <h2 class="font-title text-title-md text-light-on-surface text-balance pt-gutter-xs">Wisuda Sarjana dan Diploma Angkatan XVI</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Pengukuhan 340 lulusan terbaik Kampus Cabang dalam rapat senat terbuka.</p>
+                </div>
+                <button type="button" class="btn-open-lightbox inline-flex items-center gap-gutter-xs text-light-primary font-label text-label-lg hover:underline self-start">
+                  <span>Lihat Detail</span>
+                  <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">zoom_in</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Item 3 -->
+            <article class="gallery-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col" data-category="Riset &amp; Inovasi" data-title="Pameran Inovasi dan Riset Mahasiswa" data-date="28 Nov 2026" data-img="../../images/berita_riset.jpg" data-desc="Ekspo karya prototipe perangkat lunak, sistem IoT pertanian, dan inovasi energi terbarukan hasil penelitian mahasiswa lintas program studi.">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <img src="../../images/berita_riset.jpg" alt="Pameran Inovasi dan Riset Mahasiswa" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Riset &amp; Inovasi</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">28 Nov 2026</span>
+                  </div>
+                  <h2 class="font-title text-title-md text-light-on-surface text-balance pt-gutter-xs">Pameran Inovasi dan Riset Mahasiswa</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Pameran prototipe teknologi tepat guna dan hasil riset terapan mahasiswa.</p>
+                </div>
+                <button type="button" class="btn-open-lightbox inline-flex items-center gap-gutter-xs text-light-primary font-label text-label-lg hover:underline self-start">
+                  <span>Lihat Detail</span>
+                  <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">zoom_in</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Item 4 -->
+            <article class="gallery-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col" data-category="Kemahasiswaan" data-title="Pekan Olahraga dan Seni Mahasiswa" data-date="15 Nov 2026" data-img="../../images/galeri_olahraga.jpg" data-desc="Kompetisi olahraga, bazar organisasi kemahasiswaan, dan pentas seni antar himpunan program studi di lapangan utama kampus.">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <img src="../../images/galeri_olahraga.jpg" alt="Pekan Olahraga dan Seni Mahasiswa" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Kemahasiswaan</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">15 Nov 2026</span>
+                  </div>
+                  <h2 class="font-title text-title-md text-light-on-surface text-balance pt-gutter-xs">Pekan Olahraga dan Seni Mahasiswa</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Ajang sportivitas, kreativitas seni, dan kolaborasi antar himpunan mahasiswa.</p>
+                </div>
+                <button type="button" class="btn-open-lightbox inline-flex items-center gap-gutter-xs text-light-primary font-label text-label-lg hover:underline self-start">
+                  <span>Lihat Detail</span>
+                  <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">zoom_in</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Item 5 -->
+            <article class="gallery-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col" data-category="Riset &amp; Inovasi" data-title="Praktikum Laboratorium Sistem Terpadu" data-date="02 Nov 2026" data-img="../../images/fasilitas_lab.jpg" data-desc="Sesi praktikum mahasiswa Teknik Informatika dan Elektronika menggunakan perangkat otomasi industri di Laboratorium Terpadu.">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <img src="../../images/fasilitas_lab.jpg" alt="Praktikum Laboratorium Sistem Terpadu" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Riset &amp; Inovasi</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">02 Nov 2026</span>
+                  </div>
+                  <h2 class="font-title text-title-md text-light-on-surface text-balance pt-gutter-xs">Praktikum Laboratorium Sistem Terpadu</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Kegiatan praktikum komputasi dan otomasi industri mahasiswa semester ganjil.</p>
+                </div>
+                <button type="button" class="btn-open-lightbox inline-flex items-center gap-gutter-xs text-light-primary font-label text-label-lg hover:underline self-start">
+                  <span>Lihat Detail</span>
+                  <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">zoom_in</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Item 6 -->
+            <article class="gallery-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col" data-category="Kemahasiswaan" data-title="Pengenalan Kampus Mahasiswa Baru" data-date="14 Sep 2026" data-img="../../images/hero_kampus.jpg" data-desc="Penyambutan mahasiswa baru angkatan 2026/2027 di halaman gedung utama Kampus Cabang dengan pengenalan layanan akademik dan fasilitas.">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <img src="../../images/hero_kampus.jpg" alt="Pengenalan Kampus Mahasiswa Baru" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Kemahasiswaan</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">14 Sep 2026</span>
+                  </div>
+                  <h2 class="font-title text-title-md text-light-on-surface text-balance pt-gutter-xs">Pengenalan Kampus Mahasiswa Baru</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Penyambutan mahasiswa baru tahun akademik 2026/2027 di gedung utama.</p>
+                </div>
+                <button type="button" class="btn-open-lightbox inline-flex items-center gap-gutter-xs text-light-primary font-label text-label-lg hover:underline self-start">
+                  <span>Lihat Detail</span>
+                  <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">zoom_in</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal Pembesaran Gambar (Lightbox) -->
+    <div id="gallery-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-primary/80">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md max-w-2xl w-full overflow-hidden shadow-md">
+        <div class="aspect-[16/10] w-full bg-light-surface-container overflow-hidden">
+          <img id="lightbox-img" src="" alt="" class="w-full h-full object-cover">
+        </div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="lightbox-category" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm"></span>
+            <span id="lightbox-date" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"></span>
+          </div>
+          <h2 id="lightbox-title" class="font-headline text-headline-sm text-light-on-surface"></h2>
+          <p id="lightbox-desc" class="font-body text-body-md text-light-on-surface-variant"></p>
+          <div class="pt-gutter-sm flex justify-end">
+            <button id="close-lightbox" type="button" class="px-gutter-lg py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+              Tutup Pratinjau
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-light-primary text-light-on-primary border-t border-light-primary-container">
+      <div class="max-w-[1240px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-on-primary" style="font-size: 24px;" aria-hidden="true">account_balance</span>
+            <span class="font-headline text-title-lg text-light-on-primary">Portal Kampus Cabang</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-primary-container max-w-prose">
+            Portal informasi resmi institusi pendidikan tinggi Kampus Cabang untuk layanan informasi akademik, berita kegiatan, dan pengumuman sivitas.
+          </p>
+          <div class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-primary-container">
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">location_on</span>
+              Jl. Pendidikan Raya No. 33, Kota Cabang 50241
+            </span>
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">call</span>
+              (024) 555-0133 · Senin–Jumat 08.00–16.00 WIB
+            </span>
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">mail</span>
+              humas@kampuscabang.ac.id
+            </span>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-sm text-light-on-primary">Navigasi Portal</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-primary-container">
+            <li><a href="#beranda" class="hover:text-light-on-primary hover:underline">Beranda</a></li>
+            <li><a href="#profil" class="hover:text-light-on-primary hover:underline">Profil Kampus Cabang</a></li>
+            <li><a href="#visi-misi" class="hover:text-light-on-primary hover:underline">Visi dan Misi</a></li>
+            <li><a href="#prodi" class="hover:text-light-on-primary hover:underline">Program Studi</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-sm text-light-on-primary">Informasi &amp; Layanan</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-primary-container">
+            <li><a href="#berita" class="hover:text-light-on-primary hover:underline">Berita Kampus</a></li>
+            <li><a href="#pengumuman" class="hover:text-light-on-primary hover:underline">Pengumuman Akademik</a></li>
+            <li><a href="#galeri" class="hover:text-light-on-primary hover:underline">Galeri Kegiatan</a></li>
+            <li><a href="#fasilitas" class="hover:text-light-on-primary hover:underline">Fasilitas Kampus</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-light-primary-container">
+        <div class="max-w-[1240px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-light-on-primary-container">
+          <span>&copy; 2026 Portal Kampus Cabang · Proyek 33. Seluruh hak cipta dilindungi.</span>
+          <span>Bahasa Indonesia · Standar Aksesibilitas Akademik</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var nav = document.getElementById('mobile-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          var isHidden = nav.classList.contains('hidden');
+          nav.classList.toggle('hidden', !isHidden);
+          nav.classList.toggle('flex', isHidden);
+        });
+      }
+
+      var filterBtns = document.querySelectorAll('.gallery-filter-btn');
+      var cards = document.querySelectorAll('.gallery-card');
+      var countEl = document.getElementById('gallery-count');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.dataset.filter;
+          filterBtns.forEach(function (b) {
+            b.className = 'gallery-filter-btn px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary font-label text-label-md';
+          });
+          btn.className = 'gallery-filter-btn px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-primary text-light-on-primary font-label text-label-md';
+
+          var visibleCount = 0;
+          cards.forEach(function (card) {
+            var match = selected === 'Semua' || card.dataset.category === selected;
+            card.classList.toggle('hidden', !match);
+            if (match) visibleCount += 1;
+          });
+          if (countEl) countEl.textContent = 'Menampilkan ' + visibleCount + ' dokumentasi';
+        });
+      });
+
+      var lightbox = document.getElementById('gallery-lightbox');
+      var lbImg = document.getElementById('lightbox-img');
+      var lbCategory = document.getElementById('lightbox-category');
+      var lbDate = document.getElementById('lightbox-date');
+      var lbTitle = document.getElementById('lightbox-title');
+      var lbDesc = document.getElementById('lightbox-desc');
+      var closeLb = document.getElementById('close-lightbox');
+
+      document.querySelectorAll('.btn-open-lightbox').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var card = btn.closest('.gallery-card');
+          if (!card || !lightbox) return;
+          lbImg.src = card.dataset.img || '';
+          lbImg.alt = card.dataset.title || '';
+          lbCategory.textContent = card.dataset.category || '';
+          lbDate.textContent = card.dataset.date || '';
+          lbTitle.textContent = card.dataset.title || '';
+          lbDesc.textContent = card.dataset.desc || '';
+          lightbox.classList.remove('hidden');
+        });
+      });
+
+      function closeLightbox() {
+        if (lightbox) lightbox.classList.add('hidden');
+      }
+
+      if (closeLb) closeLb.addEventListener('click', closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>

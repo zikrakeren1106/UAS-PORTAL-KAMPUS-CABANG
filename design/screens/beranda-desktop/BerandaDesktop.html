@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — Portal Kampus Cabang</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header & Navigasi Utama -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1240px] mx-auto px-gutter-md lg:px-gutter-lg h-20 flex items-center justify-between gap-gutter-md lg:gap-gutter-lg">
+        <a href="#beranda" class="flex items-center gap-gutter-sm lg:gap-gutter-md min-w-0">
+          <div class="w-10 h-10 lg:w-11 lg:h-11 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" style="font-size: 24px;" aria-hidden="true">account_balance</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-tight">Portal Kampus Cabang</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Institusi Pendidikan Tinggi · Proyek 33</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-md xl:gap-gutter-lg">
+          <a href="#beranda" class="font-label text-label-lg text-light-primary bg-light-secondary-container/60 px-gutter-sm py-gutter-xs rounded">Beranda</a>
+          <a href="#profil" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change px-gutter-xs py-gutter-xs">Profil Kampus</a>
+          <a href="#prodi" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change px-gutter-xs py-gutter-xs">Program Studi</a>
+          <a href="#galeri" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change px-gutter-xs py-gutter-xs">Galeri Kegiatan</a>
+          <a href="#berita" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change px-gutter-xs py-gutter-xs">Berita</a>
+          <a href="#pengumuman" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change px-gutter-xs py-gutter-xs">Pengumuman</a>
+          <a href="#fasilitas" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change px-gutter-xs py-gutter-xs">Fasilitas</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-secondary -->
+          <a
+            href="#admin"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg" class="hidden sm:inline">Portal Admin</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="beranda" class="flex-1">
+      <!-- Hero Section dengan Gambar Kampus Dominan -->
+      <section class="relative bg-light-primary text-light-on-primary overflow-hidden min-h-[540px] flex items-center">
+        <img
+          src="../../images/hero_kampus.jpg"
+          alt="Gedung utama Kampus Cabang dengan halaman hijau"
+          class="absolute inset-0 w-full h-full object-cover"
+        >
+        <div class="absolute inset-0 bg-gradient-to-r from-light-primary/95 via-light-primary/80 to-light-primary/35" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-[1240px] w-full mx-auto px-gutter-lg py-section">
+          <div class="max-w-2xl flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-light-primary-container border border-light-on-primary-container/30 text-light-on-primary-container">
+              <span class="w-2 h-2 rounded-full bg-accent"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Portal Resmi Kampus Cabang · Proyek 33</span>
+            </div>
+            <h1 class="font-display text-display-lg text-light-on-primary text-balance">
+              Membangun Generasi Unggul Melalui Pendidikan Tinggi Berkualitas
+            </h1>
+            <p class="font-body text-body-lg text-light-on-primary-container max-w-prose text-pretty">
+              Kampus Cabang menghadirkan pembelajaran berbasis riset terapan, dosen berpengalaman, serta fasilitas modern untuk mahasiswa, dosen, staf, dan masyarakat umum.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <!-- COMPONENT: button-primary -->
+              <a
+                href="#profil"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change shadow-sm"
+              >
+                <span data-design-text-token="label-lg">Profil Kampus Cabang</span>
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a
+                href="#prodi"
+                class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-primary/70 border border-light-on-primary-container text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change"
+              >
+                <span data-design-text-token="label-lg">Jelajahi Program Studi</span>
+              </a>
+              <a
+                href="#galeri"
+                class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded text-light-on-primary font-label text-label-lg hover:underline"
+              >
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">photo_library</span>
+                <span data-design-text-token="label-lg">Galeri Kegiatan</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sambutan Pimpinan & Ringkasan Profil Kampus Cabang -->
+      <section id="profil" class="py-section bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="max-w-[1240px] mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+          <!-- Sambutan Pimpinan -->
+          <div class="lg:col-span-7 flex flex-col sm:flex-row gap-gutter-xl items-start bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-xl">
+            <div class="flex flex-col items-center sm:items-start gap-gutter-sm shrink-0">
+              <img
+                src="../../images/sambutan_direktur.jpg"
+                alt="Dr. Hendra Wijaya, M.Kom., Direktur Kampus Cabang"
+                class="w-36 h-36 rounded-md object-cover border border-light-outline-variant shadow-sm"
+              >
+              <div class="text-center sm:text-left">
+                <p class="font-title text-title-sm text-light-on-surface">Dr. Hendra Wijaya, M.Kom.</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Direktur Kampus Cabang</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-md justify-between h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs text-light-primary">
+                  <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">format_quote</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Sambutan Pimpinan Kampus</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-light-on-surface text-balance">
+                  Komitmen Nyata untuk Mutu Akademik dan Kemajuan Wilayah
+                </h2>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Selamat datang di Portal Resmi Kampus Cabang. Kami berkomitmen menghadirkan akses pendidikan tinggi berstandar nasional yang adaptif terhadap perkembangan teknologi, riset terapan, dan kebutuhan masyarakat sekitar.
+                </p>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Melalui portal ini, sivitas akademika dan masyarakat dapat memantau informasi program studi, berita kegiatan, serta pengumuman resmi secara transparan.
+                </p>
+              </div>
+              <div>
+                <a href="#profil-lengkap" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+                  <span>Baca Profil Lengkap Kampus</span>
+                  <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ringkasan Profil Kampus Cabang -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-gutter-md bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Profil Kampus Cabang</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Identitas &amp; Capaian Kampus</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                Berlokasi di Jl. Pendidikan Raya No. 33, Kota Cabang, melayani pendidikan vokasi dan sarjana terakreditasi.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-display text-headline-lg text-light-primary tabular-nums">12</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Program Studi Terakreditasi</span>
+              </div>
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-display text-headline-lg text-light-primary tabular-nums">3.420</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Mahasiswa Aktif</span>
+              </div>
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-display text-headline-lg text-light-primary tabular-nums">98</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Dosen &amp; Tenaga Pengajar</span>
+              </div>
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-display text-headline-lg text-light-primary tabular-nums">24</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Laboratorium &amp; Ruang Riset</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Berita Terbaru & Pengumuman Terbaru -->
+      <section id="berita" class="py-section bg-light-surface">
+        <div class="max-w-[1240px] mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Berita Terbaru (8 kolom) -->
+          <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <div class="flex items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+              <div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Warta Kampus</span>
+                <h2 class="font-headline text-headline-lg text-light-on-surface">Berita Terbaru</h2>
+              </div>
+              <a href="#semua-berita" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+                <span>Semua Berita</span>
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+              <!-- COMPONENT: card-elevated -->
+              <article
+                data-component-id="card-elevated"
+                data-component-type="card"
+                data-component-variant="elevated"
+                class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full"
+              >
+                <img
+                  src="../../images/berita_seminar.jpg"
+                  alt="Peserta seminar nasional di auditorium kampus"
+                  class="w-full h-48 object-cover"
+                >
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1 justify-between">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Akademik</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">18 Desember 2026</span>
+                    </div>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+                      Seminar Nasional Teknologi Terapan dan Transformasi Industri Daerah
+                    </h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                      Menghadirkan pembicara dari kalangan akademisi dan praktisi industri untuk membahas inovasi digital di sektor publik.
+                    </p>
+                  </div>
+                  <a href="#detail-berita-1" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline pt-gutter-sm">
+                    <span data-design-text-token="label-lg">Baca Selengkapnya</span>
+                    <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- COMPONENT: card-elevated -->
+              <article
+                data-component-id="card-elevated"
+                data-component-type="card"
+                data-component-variant="elevated"
+                class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full"
+              >
+                <img
+                  src="../../images/berita_riset.jpg"
+                  alt="Mahasiswa berdiskusi di perpustakaan kampus"
+                  class="w-full h-48 object-cover"
+                >
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1 justify-between">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Kemahasiswaan</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">14 Desember 2026</span>
+                    </div>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+                      Tim Riset Mahasiswa Kampus Cabang Raih Hibah Inovasi Nasional
+                    </h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                      Tiga tim peneliti muda berhasil lolos pendanaan riset terapan bidang energi bersih dan sistem informasi desa.
+                    </p>
+                  </div>
+                  <a href="#detail-berita-2" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline pt-gutter-sm">
+                    <span data-design-text-token="label-lg">Baca Selengkapnya</span>
+                    <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Pengumuman Terbaru (4 kolom) -->
+          <aside id="pengumuman" class="lg:col-span-4 flex flex-col gap-gutter-lg">
+            <div class="flex items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+              <div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Informasi Resmi</span>
+                <h2 class="font-headline text-headline-lg text-light-on-surface">Pengumuman</h2>
+              </div>
+              <a href="#semua-pengumuman" class="font-label text-label-lg text-light-primary hover:underline">Lihat Semua</a>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <!-- COMPONENT: card-interactive -->
+              <a
+                href="#pengumuman-1"
+                data-component-id="card-interactive"
+                data-component-type="card"
+                data-component-variant="interactive"
+                class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md hover:border-light-primary transition-colors duration-state-change flex flex-col gap-gutter-xs"
+              >
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Akademik</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">20 Des 2026</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">
+                  Jadwal Registrasi Ulang &amp; Pengisian KRS Semester Genap 2026/2027
+                </h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Berlaku bagi seluruh mahasiswa aktif program sarjana dan diploma mulai 4 Januari 2027.
+                </p>
+              </a>
+
+              <a
+                href="#pengumuman-2"
+                data-component-id="card-interactive"
+                data-component-type="card"
+                data-component-variant="interactive"
+                class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md hover:border-light-primary transition-colors duration-state-change flex flex-col gap-gutter-xs"
+              >
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Beasiswa</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">16 Des 2026</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">
+                  Pembukaan Pendaftaran Beasiswa Prestasi Akademik Semester Genap
+                </h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Berkas pengajuan diterima melalui bagian kemahasiswaan paling lambat 15 Januari 2027.
+                </p>
+              </a>
+
+              <a
+                href="#pengumuman-3"
+                data-component-id="card-interactive"
+                data-component-type="card"
+                data-component-variant="interactive"
+                class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md hover:border-light-primary transition-colors duration-state-change flex flex-col gap-gutter-xs"
+              >
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Kampus</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">11 Des 2026</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">
+                  Penyesuaian Jam Layanan Perpustakaan Selama Libur Akhir Tahun
+                </h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Layanan peminjaman fisik tutup sementara pada 25 Desember 2026 hingga 1 Januari 2027.
+                </p>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Galeri Kegiatan Kampus -->
+      <section id="galeri" class="py-section bg-light-surface-container-low border-t border-light-outline-variant">
+        <div class="max-w-[1240px] mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Dokumentasi Kampus</span>
+              <h2 class="font-headline text-headline-lg text-light-on-surface">Galeri Kegiatan</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+                Dokumentasi kegiatan akademik, seminar nasional, riset mahasiswa, dan aktivitas sivitas di lingkungan Kampus Cabang.
+              </p>
+            </div>
+            <a href="#semua-galeri" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline shrink-0">
+              <span>Lihat Semua Galeri</span>
+              <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+              <img src="../../images/berita_seminar.jpg" alt="Seminar Nasional Teknologi Terapan" class="w-full h-48 object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs flex-1">
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">18 Desember 2026</span>
+                <h3 class="font-title text-title-md text-light-on-surface">Seminar Nasional Teknologi Terapan</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Diskusi panel bersama praktisi industri dan akademisi di Auditorium Utama.</p>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+              <img src="../../images/berita_riset.jpg" alt="Kolaborasi Riset Mahasiswa" class="w-full h-48 object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs flex-1">
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">14 Desember 2026</span>
+                <h3 class="font-title text-title-md text-light-on-surface">Kolaborasi Riset Mahasiswa &amp; Dosen</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Penyusunan proposal hibah inovasi daerah di Perpustakaan Pusat.</p>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+              <img src="../../images/fasilitas_lab.jpg" alt="Praktikum Laboratorium Terpadu" class="w-full h-48 object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs flex-1">
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">10 Desember 2026</span>
+                <h3 class="font-title text-title-md text-light-on-surface">Praktikum Sistem Terintegrasi</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Kegiatan praktikum mahasiswa teknik di Laboratorium Komputer Terpadu.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ringkasan Program Studi -->
+      <section id="prodi" class="py-section bg-light-surface-container-lowest border-t border-light-outline-variant">
+        <div class="max-w-[1240px] mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Akademik</span>
+              <h2 class="font-headline text-headline-lg text-light-on-surface">Ringkasan Program Studi</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+                Pilihan program sarjana dan diploma yang dirancang sesuai kebutuhan kompetensi industri dan pengembangan wilayah.
+              </p>
+            </div>
+            <a href="#semua-prodi" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline shrink-0">
+              <span>Lihat Semua Program Studi</span>
+              <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- COMPONENT: card-action -->
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full"
+            >
+              <header class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">S1 · UNGGUL</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Teknik Informatika</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Rekayasa perangkat lunak, kecerdasan buatan, dan arsitektur sistem terdistribusi.
+                </p>
+              </header>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="#prodi-ti" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+                  <span data-design-text-token="label-lg">Detail Program</span>
+                  <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full"
+            >
+              <header class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">S1 · BAIK SEKALI</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Sistem Informasi</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Analisis proses bisnis, tata kelola teknologi informasi, dan analitik data organisasi.
+                </p>
+              </header>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="#prodi-si" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+                  <span data-design-text-token="label-lg">Detail Program</span>
+                  <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full"
+            >
+              <header class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">S1 · UNGGUL</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Manajemen</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Pengembangan kewirausahaan, manajemen operasional, dan strategi bisnis berkelanjutan.
+                </p>
+              </header>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="#prodi-mnj" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+                  <span data-design-text-token="label-lg">Detail Program</span>
+                  <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full"
+            >
+              <header class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">D3 · BAIK SEKALI</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Teknik Elektronika</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Otomasi industri, instrumentasi kendali, dan pemeliharaan sistem kelistrikan terapan.
+                </p>
+              </header>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <a href="#prodi-te" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+                  <span data-design-text-token="label-lg">Detail Program</span>
+                  <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Informasi Fasilitas Kampus -->
+      <section id="fasilitas" class="py-section bg-light-surface-container-low border-t border-light-outline-variant">
+        <div class="max-w-[1240px] mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6">
+            <div class="rounded-lg overflow-hidden border border-light-outline-variant shadow-sm">
+              <img
+                src="../../images/fasilitas_lab.jpg"
+                alt="Laboratorium komputer dan teknik modern di Kampus Cabang"
+                class="w-full aspect-[4/3] object-cover"
+              >
+            </div>
+          </div>
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Sarana &amp; Prasarana</span>
+              <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">
+                Fasilitas Penunjang Akademik dan Riset Mahasiswa
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+                Lingkungan belajar dirancang untuk mendukung praktikum, kolaborasi lintas disiplin, dan aktivitas kemahasiswaan yang produktif.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary" style="font-size: 22px;" aria-hidden="true">computer</span>
+                <div>
+                  <h3 class="font-title text-title-sm text-light-on-surface">Laboratorium Terpadu</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-balance">Komputasi, jaringan, dan elektronika industri.</p>
+                </div>
+              </div>
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary" style="font-size: 22px;" aria-hidden="true">local_library</span>
+                <div>
+                  <h3 class="font-title text-title-sm text-light-on-surface">Perpustakaan Digital</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-balance">Akses jurnal ilmiah dan ruang baca tenang.</p>
+                </div>
+              </div>
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary" style="font-size: 22px;" aria-hidden="true">stadium</span>
+                <div>
+                  <h3 class="font-title text-title-sm text-light-on-surface">Auditorium Utama</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-balance">Kapasitas 600 kursi untuk seminar dan wisuda.</p>
+                </div>
+              </div>
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary" style="font-size: 22px;" aria-hidden="true">medical_services</span>
+                <div>
+                  <h3 class="font-title text-title-sm text-light-on-surface">Klinik &amp; Layanan Konseling</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-balance">Layanan kesehatan sivitas akademika.</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <a
+                href="#semua-fasilitas"
+                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change"
+              >
+                <span data-design-text-token="label-lg">Jelajahi Fasilitas Kampus</span>
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-primary text-light-on-primary border-t border-light-primary-container">
+      <div class="max-w-[1240px] mx-auto px-gutter-lg py-section-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-on-primary" style="font-size: 24px;" aria-hidden="true">account_balance</span>
+            <span class="font-headline text-title-lg text-light-on-primary">Portal Kampus Cabang</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-primary-container max-w-prose">
+            Portal informasi resmi institusi pendidikan tinggi Kampus Cabang untuk layanan informasi akademik, berita kegiatan, dan pengumuman sivitas.
+          </p>
+          <div class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-primary-container">
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">location_on</span>
+              Jl. Pendidikan Raya No. 33, Kota Cabang 50241
+            </span>
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">call</span>
+              (024) 555-0133 · Senin–Jumat 08.00–16.00 WIB
+            </span>
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">mail</span>
+              humas@kampuscabang.ac.id
+            </span>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-sm text-light-on-primary">Navigasi Portal</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-primary-container">
+            <li><a href="#beranda" class="hover:text-light-on-primary hover:underline">Beranda</a></li>
+            <li><a href="#profil" class="hover:text-light-on-primary hover:underline">Profil Kampus Cabang</a></li>
+            <li><a href="#visi-misi" class="hover:text-light-on-primary hover:underline">Visi dan Misi</a></li>
+            <li><a href="#prodi" class="hover:text-light-on-primary hover:underline">Program Studi</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-sm text-light-on-primary">Informasi &amp; Layanan</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-primary-container">
+            <li><a href="#berita" class="hover:text-light-on-primary hover:underline">Berita Kampus</a></li>
+            <li><a href="#pengumuman" class="hover:text-light-on-primary hover:underline">Pengumuman Akademik</a></li>
+            <li><a href="#galeri" class="hover:text-light-on-primary hover:underline">Galeri Kegiatan</a></li>
+            <li><a href="#fasilitas" class="hover:text-light-on-primary hover:underline">Fasilitas Kampus</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-light-primary-container">
+        <div class="max-w-[1240px] mx-auto px-gutter-lg py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-light-on-primary-container">
+          <span>© 2026 Portal Kampus Cabang · Proyek 33. Seluruh hak cipta dilindungi.</span>
+          <span>Bahasa Indonesia</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card — Portal Kampus Cabang — Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body p-gutter-xl max-w-5xl mx-auto">
+
+  <header class="mb-section-sm">
+    <h1 class="font-headline text-headline-lg text-light-primary mb-gutter-sm">Card</h1>
+    <p class="font-body text-body-md text-light-on-surface-variant">
+      Kontainer modular untuk menampilkan berita kampus, program studi, fasilitas, dan ringkasan statistik admin.
+    </p>
+  </header>
+
+  <section class="mb-section-sm">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-gutter-xs">elevated</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-gutter-md">
+      Kartu standar dengan latar putih bersih dan garis tepi halus untuk berita, fasilitas, atau ringkasan profil.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-elevated -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col"
+      >
+        <div class="h-44 bg-light-surface-container flex items-center justify-center text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[40px]" aria-hidden="true">school</span>
+        </div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Akademik</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Seminar Nasional Teknologi Terapan 2026</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">18 Desember 2026</p>
+          </header>
+          <div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Fakultas Teknik Kampus Cabang menyelenggarakan seminar tahunan bersama praktisi industri nasional.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-section-sm">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-gutter-xs">action</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-gutter-md">
+      Kartu dengan baris tombol aksi eksplisit di bagian bawah, cocok untuk program studi atau panel pengumuman.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-action -->
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md"
+      >
+        <header class="flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">S1 Teknik Informatika</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Akreditasi Unggul · Fakultas Ilmu Komputer</p>
+        </header>
+        <div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Fokus pada rekayasa perangkat lunak, kecerdasan buatan, dan arsitektur sistem terdistribusi.</p>
+        </div>
+        <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-end gap-gutter-sm">
+          <button type="button" class="inline-flex items-center gap-gutter-xs text-light-primary font-label text-label-lg hover:underline">
+            <span data-design-text-token="label-lg">Detail Program</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-section-sm">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-gutter-xs">interactive</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-gutter-md">
+      Kartu yang seluruh permukaannya dapat diklik untuk membuka detail berita atau halaman tujuan.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-interactive -->
+      <a
+        href="#detail-berita"
+        data-component-id="card-interactive"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change flex flex-col gap-gutter-sm"
+      >
+        <header class="flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">Jadwal Registrasi Ulang Semester Genap</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">15 Desember 2026</p>
+        </header>
+        <div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Informasi tahapan pembayaran UKT dan pengisian KRS bagi mahasiswa aktif seluruh program studi.</p>
+        </div>
+      </a>
+
+      <!-- COMPONENT: card-interactive-2 -->
+      <div
+        role="button"
+        tabindex="0"
+        data-component-id="card-interactive-2"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change flex flex-col gap-gutter-sm cursor-pointer"
+      >
+        <header class="flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">Perpustakaan Pusat Kampus Cabang</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Gedung B · Lantai 2</p>
+        </header>
+        <div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Akses 24.000+ koleksi buku cetak, jurnal ilmiah digital, dan ruang diskusi kolaboratif.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

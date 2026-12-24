@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Portal Kampus Cabang</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+
+    <!-- Sidebar Navigasi Admin (Desktop) -->
+    <aside aria-label="Navigasi Admin" class="hidden lg:flex w-64 shrink-0 min-h-screen bg-light-primary text-light-on-primary flex-col justify-between border-r border-light-primary-container">
+      <div class="flex flex-col">
+        <div class="h-20 px-gutter-lg flex items-center gap-gutter-sm border-b border-light-primary-container">
+          <div class="w-9 h-9 rounded bg-light-surface-container-lowest text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">account_balance</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-title text-title-sm text-light-on-primary leading-tight">Admin Kampus</span>
+            <span class="font-body text-body-sm text-light-on-primary-container">Portal Cabang 33</span>
+          </div>
+        </div>
+
+        <nav aria-label="Menu Pengelolaan Admin" class="p-gutter-md flex flex-col gap-gutter-lg">
+          <!-- Grup Utama -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-md font-label text-label-sm uppercase tracking-wider text-light-on-primary-container/75">Utama</span>
+            <a href="#ringkasan" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary-container text-light-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">dashboard</span>
+              <span>Ringkasan Data</span>
+            </a>
+            <a href="#kelola-profil" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">apartment</span>
+              <span>Profil Kampus</span>
+            </a>
+          </div>
+
+          <!-- Grup Konten Publik -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-md font-label text-label-sm uppercase tracking-wider text-light-on-primary-container/75">Konten Publik</span>
+            <a href="#kelola-berita" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">newspaper</span>
+                <span>Berita</span>
+              </span>
+              <span id="sidebar-berita-count" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary tabular-nums">48</span>
+            </a>
+            <a href="#kelola-pengumuman" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">campaign</span>
+                <span>Pengumuman</span>
+              </span>
+              <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary tabular-nums">12</span>
+            </a>
+            <a href="#kelola-galeri" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">photo_library</span>
+              <span>Galeri Kegiatan</span>
+            </a>
+          </div>
+
+          <!-- Grup Akademik & Sistem -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-md font-label text-label-sm uppercase tracking-wider text-light-on-primary-container/75">Akademik &amp; Sistem</span>
+            <a href="#kelola-prodi" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">school</span>
+              <span>Program Studi</span>
+            </a>
+            <a href="#kelola-fasilitas" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">domain</span>
+              <span>Fasilitas</span>
+            </a>
+            <a href="#kelola-pengguna" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">group</span>
+              <span>Pengguna</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-light-primary-container">
+        <a href="#portal-publik" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">open_in_new</span>
+          <span>Lihat Portal Publik</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Drawer Navigasi Mobile (360px - 1023px) -->
+    <div id="mobile-admin-drawer" class="hidden fixed inset-0 z-50 lg:hidden">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-light-primary/60"></div>
+      <aside aria-label="Navigasi Admin Mobile" class="relative z-10 w-72 max-w-[85vw] min-h-screen bg-light-primary text-light-on-primary flex flex-col justify-between">
+        <div class="flex flex-col">
+          <div class="h-16 px-gutter-md flex items-center justify-between border-b border-light-primary-container">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-8 h-8 rounded bg-light-surface-container-lowest text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">account_balance</span>
+              </div>
+              <span class="font-title text-title-sm text-light-on-primary">Admin Kampus</span>
+            </div>
+            <button id="close-mobile-drawer" type="button" aria-label="Tutup menu admin" class="w-9 h-9 rounded flex items-center justify-center text-light-on-primary hover:bg-light-primary-container">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <nav class="p-gutter-md flex flex-col gap-gutter-xs">
+            <a href="#ringkasan" class="mobile-nav-link flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary-container text-light-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">dashboard</span>
+              <span>Ringkasan Data</span>
+            </a>
+            <a href="#kelola-profil" class="mobile-nav-link flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container font-label text-label-lg">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">apartment</span>
+              <span>Profil Kampus</span>
+            </a>
+            <a href="#kelola-berita" class="mobile-nav-link flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container font-label text-label-lg">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">newspaper</span>
+              <span>Berita</span>
+            </a>
+            <a href="#kelola-pengumuman" class="mobile-nav-link flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container font-label text-label-lg">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">campaign</span>
+              <span>Pengumuman</span>
+            </a>
+            <a href="#kelola-galeri" class="mobile-nav-link flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container font-label text-label-lg">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">photo_library</span>
+              <span>Galeri Kegiatan</span>
+            </a>
+            <a href="#kelola-prodi" class="mobile-nav-link flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container font-label text-label-lg">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">school</span>
+              <span>Program Studi</span>
+            </a>
+            <a href="#kelola-fasilitas" class="mobile-nav-link flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container font-label text-label-lg">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">domain</span>
+              <span>Fasilitas</span>
+            </a>
+            <a href="#kelola-pengguna" class="mobile-nav-link flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container font-label text-label-lg">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">group</span>
+              <span>Pengguna</span>
+            </a>
+          </nav>
+        </div>
+        <div class="p-gutter-md border-t border-light-primary-container">
+          <a href="#portal-publik" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">open_in_new</span>
+            <span>Lihat Portal Publik</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Konten Utama Dashboard -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Header Dashboard -->
+      <header class="min-h-[80px] bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button
+            id="open-mobile-drawer"
+            type="button"
+            aria-label="Buka menu navigasi admin"
+            class="lg:hidden w-10 h-10 rounded border border-light-outline-variant flex items-center justify-center text-light-primary hover:bg-light-surface-container shrink-0"
+          >
+            <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">menu</span>
+          </button>
+          <div class="min-w-0">
+            <h1 class="font-headline text-headline-sm sm:text-headline-md text-light-on-surface truncate">Dashboard Admin</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant truncate">Pengelolaan konten dan data Portal Kampus Cabang</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <div class="relative hidden md:block">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant" style="font-size: 18px;" aria-hidden="true">search</span>
+            <input
+              id="header-search"
+              type="search"
+              placeholder="Cari berita atau pengumuman..."
+              aria-label="Cari data"
+              class="pl-9 pr-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary w-64"
+            >
+          </div>
+          <div class="flex items-center gap-gutter-sm md:pl-gutter-md md:border-l md:border-light-outline-variant">
+            <img src="../../images/sambutan_direktur.jpg" alt="Admin Dr. Hendra Wijaya" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+            <div class="hidden sm:flex flex-col">
+              <span class="font-title text-title-sm text-light-on-surface leading-tight">Dr. Hendra Wijaya</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Administrator Utama</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- Notifikasi Status Proses Data -->
+        <div id="admin-toast" role="status" class="bg-light-secondary-container border border-light-outline-variant rounded-md px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm text-light-on-secondary-container min-w-0">
+            <span id="toast-icon" class="material-symbols-outlined text-success shrink-0" style="font-size: 20px;" aria-hidden="true">check_circle</span>
+            <span id="toast-message" class="font-body text-body-md">Data berita terbaru berhasil disimpan dan dipublikasikan ke portal publik.</span>
+          </div>
+          <button id="close-toast" type="button" aria-label="Tutup notifikasi" class="text-light-on-secondary-container hover:text-light-primary shrink-0 p-gutter-xs">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Ringkasan Jumlah Data -->
+        <section id="ringkasan" aria-label="Ringkasan Jumlah Data" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant">Total Berita</span>
+              <span id="stat-total-berita" class="font-display text-headline-lg text-light-primary tabular-nums">48</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">3 artikel baru minggu ini</span>
+            </div>
+            <div class="w-11 h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">newspaper</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant">Pengumuman Aktif</span>
+              <span class="font-display text-headline-lg text-light-primary tabular-nums">12</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">2 jadwal akademik terdekat</span>
+            </div>
+            <div class="w-11 h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">campaign</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant">Galeri &amp; Prodi</span>
+              <span class="font-display text-headline-lg text-light-primary tabular-nums">24</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">12 prodi · 12 album kegiatan</span>
+            </div>
+            <div class="w-11 h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">photo_library</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant">Pengguna Terdaftar</span>
+              <span class="font-display text-headline-lg text-light-primary tabular-nums">156</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Admin, operator, &amp; dosen</span>
+            </div>
+            <div class="w-11 h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">group</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tabel Pengelolaan Data + Formulir Tambah/Edit -->
+        <section id="kelola-berita" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Tabel Data Berita (8 kolom) -->
+          <div class="lg:col-span-8 flex flex-col gap-gutter-md min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Pengelolaan Berita Kampus</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Kelola artikel berita, filter status publikasi, dan perbarui konten beranda.</p>
+              </div>
+              <!-- COMPONENT: button-with-icon -->
+              <button
+                id="btn-tambah-berita"
+                data-component-id="button-with-icon"
+                data-component-type="button"
+                data-component-variant="with-icon"
+                type="button"
+                class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change shrink-0 self-start sm:self-auto"
+              >
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg">Tambah Berita</span>
+              </button>
+            </div>
+
+            <!-- Bar Filter & Pencarian Tabel -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-sm">
+              <div class="relative flex-1 min-w-0">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant" style="font-size: 18px;" aria-hidden="true">search</span>
+                <input
+                  id="table-search"
+                  type="search"
+                  placeholder="Cari judul atau kategori berita..."
+                  aria-label="Cari judul atau kategori berita"
+                  class="w-full pl-9 pr-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+                >
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <label for="filter-status" class="font-label text-label-md text-light-on-surface-variant">Status:</label>
+                <select id="filter-status" class="rounded border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface py-gutter-xs pr-gutter-xl focus:border-light-primary focus:ring-light-primary">
+                  <option value="Semua">Semua Status</option>
+                  <option value="Terpublikasi">Terpublikasi</option>
+                  <option value="Draf">Draf</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- COMPONENT: table-interactive -->
+            <div
+              data-component-id="table-interactive"
+              data-component-type="table"
+              data-component-variant="interactive"
+              class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-x-auto"
+            >
+              <table class="w-full min-w-[600px] text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Judul Berita</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Kategori</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Tanggal</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Status</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-right text-light-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Aksi</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="berita-tbody" class="divide-y divide-light-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low" data-id="1" data-judul="Seminar Nasional Teknologi Terapan 2026" data-kategori="Akademik" data-tanggal="18 Des 2026" data-status="Terpublikasi" data-ringkasan="Forum ilmiah tahunan bersama praktisi industri dan akademisi membahas kecerdasan buatan terapan.">
+                    <td class="px-gutter-md py-gutter-md font-title text-title-sm text-light-on-surface">
+                      Seminar Nasional Teknologi Terapan 2026
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant">Akademik</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums whitespace-nowrap">18 Des 2026</td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Terpublikasi</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button type="button" aria-label="Edit berita" class="btn-edit-row w-9 h-9 inline-flex items-center justify-center rounded text-light-primary hover:bg-light-secondary-container">
+                          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" aria-label="Hapus berita" class="btn-delete-row w-9 h-9 inline-flex items-center justify-center rounded text-light-error hover:bg-light-error-container">
+                          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low" data-id="2" data-judul="Tim Riset Mahasiswa Raih Hibah Inovasi Nasional" data-kategori="Kemahasiswaan" data-tanggal="14 Des 2026" data-status="Terpublikasi" data-ringkasan="Tiga tim mahasiswa Kampus Cabang memperoleh pendanaan riset terapan tingkat nasional.">
+                    <td class="px-gutter-md py-gutter-md font-title text-title-sm text-light-on-surface">
+                      Tim Riset Mahasiswa Raih Hibah Inovasi Nasional
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant">Kemahasiswaan</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums whitespace-nowrap">14 Des 2026</td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Terpublikasi</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button type="button" aria-label="Edit berita" class="btn-edit-row w-9 h-9 inline-flex items-center justify-center rounded text-light-primary hover:bg-light-secondary-container">
+                          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" aria-label="Hapus berita" class="btn-delete-row w-9 h-9 inline-flex items-center justify-center rounded text-light-error hover:bg-light-error-container">
+                          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low" data-id="3" data-judul="Kunjungan Industri Mahasiswa Teknik Elektronika" data-kategori="Kegiatan" data-tanggal="10 Des 2026" data-status="Draf" data-ringkasan="Kunjungan lapangan ke fasilitas otomasi manufaktur untuk memperkuat kompetensi praktikum.">
+                    <td class="px-gutter-md py-gutter-md font-title text-title-sm text-light-on-surface">
+                      Kunjungan Industri Mahasiswa Teknik Elektronika
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant">Kegiatan</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums whitespace-nowrap">10 Des 2026</td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-label-sm">Draf</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button type="button" aria-label="Edit berita" class="btn-edit-row w-9 h-9 inline-flex items-center justify-center rounded text-light-primary hover:bg-light-secondary-container">
+                          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" aria-label="Hapus berita" class="btn-delete-row w-9 h-9 inline-flex items-center justify-center rounded text-light-error hover:bg-light-error-container">
+                          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low" data-id="4" data-judul="Wisuda Sarjana dan Diploma Angkatan XVI" data-kategori="Akademik" data-tanggal="05 Des 2026" data-status="Terpublikasi" data-ringkasan="Sebanyak 340 lulusan Kampus Cabang resmi dikukuhkan dalam rapat senat terbuka di Auditorium Utama.">
+                    <td class="px-gutter-md py-gutter-md font-title text-title-sm text-light-on-surface">
+                      Wisuda Sarjana dan Diploma Angkatan XVI
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant">Akademik</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums whitespace-nowrap">05 Des 2026</td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Terpublikasi</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button type="button" aria-label="Edit berita" class="btn-edit-row w-9 h-9 inline-flex items-center justify-center rounded text-light-primary hover:bg-light-secondary-container">
+                          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" aria-label="Hapus berita" class="btn-delete-row w-9 h-9 inline-flex items-center justify-center rounded text-light-error hover:bg-light-error-container">
+                          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Formulir Tambah & Edit Berita (4 kolom) -->
+          <div class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+              <div>
+                <h2 id="form-title" class="font-headline text-headline-sm text-light-on-surface">Formulir Input Berita</h2>
+                <p id="form-subtitle" class="font-body text-body-sm text-light-on-surface-variant">Tambahkan artikel berita baru atau pilih ikon edit pada tabel.</p>
+              </div>
+              <span id="form-mode-badge" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">Mode Tambah</span>
+            </div>
+
+            <form id="form-berita" class="flex flex-col gap-gutter-md" novalidate>
+              <input id="edit-row-id" type="hidden" value="">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="input-judul" class="font-label text-label-md text-light-on-surface">Judul Berita</label>
+                <input id="input-judul" type="text" required placeholder="Masukkan judul berita..." class="w-full rounded border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="input-kategori" class="font-label text-label-md text-light-on-surface">Kategori</label>
+                  <select id="input-kategori" class="w-full rounded border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                    <option value="Akademik">Akademik</option>
+                    <option value="Kemahasiswaan">Kemahasiswaan</option>
+                    <option value="Kegiatan">Kegiatan</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="input-status" class="font-label text-label-md text-light-on-surface">Status</label>
+                  <select id="input-status" class="w-full rounded border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                    <option value="Terpublikasi">Terpublikasi</option>
+                    <option value="Draf">Draf</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="input-tanggal" class="font-label text-label-md text-light-on-surface">Tanggal Publikasi</label>
+                <input id="input-tanggal" type="text" value="22 Des 2026" placeholder="Contoh: 22 Des 2026" class="w-full rounded border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="input-ringkasan" class="font-label text-label-md text-light-on-surface">Ringkasan Isi</label>
+                <textarea id="input-ringkasan" rows="3" required placeholder="Tulis ringkasan singkat berita..." class="w-full rounded border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"></textarea>
+              </div>
+
+              <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+                <button id="btn-reset-form" type="reset" class="px-gutter-md py-gutter-sm min-h-[40px] rounded border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container">
+                  Batal
+                </button>
+                <button id="btn-submit-form" type="submit" class="px-gutter-lg py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+                  Simpan Berita
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var drawer = document.getElementById('mobile-admin-drawer');
+      var openDrawerBtn = document.getElementById('open-mobile-drawer');
+      var closeDrawerBtn = document.getElementById('close-mobile-drawer');
+      var drawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+      var mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function setDrawer(open) {
+        if (!drawer) return;
+        drawer.classList.toggle('hidden', !open);
+      }
+
+      if (openDrawerBtn) openDrawerBtn.addEventListener('click', function () { setDrawer(true); });
+      if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', function () { setDrawer(false); });
+      if (drawerBackdrop) drawerBackdrop.addEventListener('click', function () { setDrawer(false); });
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () { setDrawer(false); });
+      });
+
+      var closeToast = document.getElementById('close-toast');
+      var toast = document.getElementById('admin-toast');
+      var toastIcon = document.getElementById('toast-icon');
+      var toastMessage = document.getElementById('toast-message');
+
+      function showToast(message, isError) {
+        if (!toast || !toastMessage || !toastIcon) return;
+        toastMessage.textContent = message;
+        if (isError) {
+          toast.className = 'bg-light-error-container border border-light-outline-variant rounded-md px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md';
+          toastIcon.textContent = 'error';
+          toastIcon.className = 'material-symbols-outlined text-light-error shrink-0';
+          toastMessage.className = 'font-body text-body-md text-light-on-error-container';
+        } else {
+          toast.className = 'bg-light-secondary-container border border-light-outline-variant rounded-md px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md';
+          toastIcon.textContent = 'check_circle';
+          toastIcon.className = 'material-symbols-outlined text-success shrink-0';
+          toastMessage.className = 'font-body text-body-md text-light-on-secondary-container';
+        }
+        toast.classList.remove('hidden');
+      }
+
+      if (closeToast && toast) {
+        closeToast.addEventListener('click', function () {
+          toast.classList.add('hidden');
+        });
+      }
+
+      var form = document.getElementById('form-berita');
+      var formTitle = document.getElementById('form-title');
+      var formModeBadge = document.getElementById('form-mode-badge');
+      var btnSubmit = document.getElementById('btn-submit-form');
+      var btnTambah = document.getElementById('btn-tambah-berita');
+      var editRowIdInput = document.getElementById('edit-row-id');
+      var inputJudul = document.getElementById('input-judul');
+      var inputKategori = document.getElementById('input-kategori');
+      var inputStatus = document.getElementById('input-status');
+      var inputTanggal = document.getElementById('input-tanggal');
+      var inputRingkasan = document.getElementById('input-ringkasan');
+      var tbody = document.getElementById('berita-tbody');
+      var tableSearch = document.getElementById('table-search');
+      var headerSearch = document.getElementById('header-search');
+      var filterStatus = document.getElementById('filter-status');
+
+      function resetFormMode() {
+        editRowIdInput.value = '';
+        formTitle.textContent = 'Formulir Input Berita';
+        formModeBadge.textContent = 'Mode Tambah';
+        btnSubmit.textContent = 'Simpan Berita';
+      }
+
+      if (btnTambah) {
+        btnTambah.addEventListener('click', function () {
+          form.reset();
+          resetFormMode();
+          inputJudul.focus();
+        });
+      }
+
+      if (form) {
+        form.addEventListener('reset', function () {
+          setTimeout(resetFormMode, 0);
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var judul = inputJudul.value.trim();
+          var kategori = inputKategori.value;
+          var status = inputStatus.value;
+          var tanggal = inputTanggal.value.trim() || '22 Des 2026';
+          var ringkasan = inputRingkasan.value.trim();
+
+          if (!judul || !ringkasan) {
+            showToast('Gagal menyimpan: judul berita dan ringkasan isi wajib diisi.', true);
+            return;
+          }
+
+          var badgeClass = status === 'Terpublikasi'
+            ? 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm'
+            : 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-label-sm';
+
+          var editId = editRowIdInput.value;
+          if (editId) {
+            var targetRow = tbody.querySelector('tr[data-id="' + editId + '"]');
+            if (targetRow) {
+              targetRow.dataset.judul = judul;
+              targetRow.dataset.kategori = kategori;
+              targetRow.dataset.tanggal = tanggal;
+              targetRow.dataset.status = status;
+              targetRow.dataset.ringkasan = ringkasan;
+              targetRow.children[0].textContent = judul;
+              targetRow.children[1].textContent = kategori;
+              targetRow.children[2].textContent = tanggal;
+              targetRow.children[3].innerHTML = '<span class="' + badgeClass + '">' + status + '</span>';
+              showToast('Berita "' + judul + '" berhasil diperbarui.', false);
+            }
+          } else {
+            var newId = String(Date.now());
+            var tr = document.createElement('tr');
+            tr.className = 'hover:bg-light-surface-container-low';
+            tr.dataset.id = newId;
+            tr.dataset.judul = judul;
+            tr.dataset.kategori = kategori;
+            tr.dataset.tanggal = tanggal;
+            tr.dataset.status = status;
+            tr.dataset.ringkasan = ringkasan;
+            tr.innerHTML =
+              '<td class="px-gutter-md py-gutter-md font-title text-title-sm text-light-on-surface"></td>' +
+              '<td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant"></td>' +
+              '<td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums whitespace-nowrap"></td>' +
+              '<td class="px-gutter-md py-gutter-md"><span class="' + badgeClass + '"></span></td>' +
+              '<td class="px-gutter-md py-gutter-md text-right whitespace-nowrap"><div class="inline-flex items-center gap-gutter-xs">' +
+              '<button type="button" aria-label="Edit berita" class="btn-edit-row w-9 h-9 inline-flex items-center justify-center rounded text-light-primary hover:bg-light-secondary-container"><span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">edit</span></button>' +
+              '<button type="button" aria-label="Hapus berita" class="btn-delete-row w-9 h-9 inline-flex items-center justify-center rounded text-light-error hover:bg-light-error-container"><span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">delete</span></button>' +
+              '</div></td>';
+            tr.children[0].textContent = judul;
+            tr.children[1].textContent = kategori;
+            tr.children[2].textContent = tanggal;
+            tr.children[3].firstElementChild.textContent = status;
+            tbody.prepend(tr);
+            showToast('Berita "' + judul + '" berhasil ditambahkan ke daftar publikasi.', false);
+          }
+
+          form.reset();
+          resetFormMode();
+          applyFilter();
+        });
+      }
+
+      if (tbody) {
+        tbody.addEventListener('click', function (e) {
+          var editBtn = e.target.closest('.btn-edit-row');
+          var deleteBtn = e.target.closest('.btn-delete-row');
+          var row = e.target.closest('tr');
+          if (!row) return;
+
+          if (editBtn) {
+            editRowIdInput.value = row.dataset.id || '';
+            inputJudul.value = row.dataset.judul || '';
+            inputKategori.value = row.dataset.kategori || 'Akademik';
+            inputStatus.value = row.dataset.status || 'Terpublikasi';
+            inputTanggal.value = row.dataset.tanggal || '';
+            inputRingkasan.value = row.dataset.ringkasan || '';
+            formTitle.textContent = 'Edit Data Berita';
+            formModeBadge.textContent = 'Mode Edit';
+            btnSubmit.textContent = 'Perbarui Berita';
+            inputJudul.focus();
+          } else if (deleteBtn) {
+            var judul = row.dataset.judul || 'Berita';
+            row.remove();
+            if (editRowIdInput.value === row.dataset.id) {
+              form.reset();
+              resetFormMode();
+            }
+            showToast('Berita "' + judul + '" telah dihapus dari daftar.', false);
+          }
+        });
+      }
+
+      function applyFilter() {
+        if (!tbody) return;
+        var q = ((tableSearch && tableSearch.value) || (headerSearch && headerSearch.value) || '').toLowerCase().trim();
+        var statusVal = filterStatus ? filterStatus.value : 'Semua';
+        var rows = tbody.querySelectorAll('tr');
+        rows.forEach(function (row) {
+          var judul = (row.dataset.judul || '').toLowerCase();
+          var kategori = (row.dataset.kategori || '').toLowerCase();
+          var status = row.dataset.status || '';
+          var matchText = !q || judul.indexOf(q) !== -1 || kategori.indexOf(q) !== -1;
+          var matchStatus = statusVal === 'Semua' || status === statusVal;
+          row.classList.toggle('hidden', !(matchText && matchStatus));
+        });
+      }
+
+      if (tableSearch) tableSearch.addEventListener('input', applyFilter);
+      if (headerSearch) {
+        headerSearch.addEventListener('input', function () {
+          if (tableSearch) tableSearch.value = headerSearch.value;
+          applyFilter();
+        });
+      }
+      if (filterStatus) filterStatus.addEventListener('change', applyFilter);
+    })();
+  </script>
+</body>
+</html>
