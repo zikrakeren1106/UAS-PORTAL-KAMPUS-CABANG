@@ -12,7 +12,7 @@
             <div class="lg:col-span-7 flex flex-col sm:flex-row gap-gutter-lg lg:gap-gutter-xl items-start bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg lg:p-gutter-xl">
                 <div class="flex flex-col items-center sm:items-start gap-gutter-sm shrink-0">
                     <img
-                        src="{{ asset($directorGreeting['image']) }}"
+                        src="{{ content_image_url($directorGreeting['image']) }}"
                         alt="{{ $directorGreeting['name'] }}, {{ $directorGreeting['role'] }}"
                         class="w-36 h-36 rounded-md object-cover border border-light-outline-variant shadow-sm"
                     >

@@ -1,5 +1,8 @@
 <?php
 
+$supabaseUrl = rtrim((string) env('SUPABASE_URL', ''), '/');
+$supabaseStorageBucket = (string) env('SUPABASE_STORAGE_BUCKET', 'uploads');
+
 return [
 
     /*
@@ -44,6 +47,52 @@ return [
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
             'throw' => false,
+            'report' => false,
+        ],
+
+        /*
+        |--------------------------------------------------------------------------
+        | Upload Gambar Konten Admin
+        |--------------------------------------------------------------------------
+        |
+        | File disimpan langsung di public/uploads agar path relatif "uploads/..."
+        | yang tersimpan di database tepat dipakai oleh asset($path) pada view
+        | publik tanpa memerlukan symbolic link storage.
+        |
+        */
+
+        'uploads' => [
+            'driver' => 'local',
+            'root' => public_path('uploads'),
+            'visibility' => 'public',
+            'throw' => true,
+            'report' => false,
+        ],
+
+        /*
+        |--------------------------------------------------------------------------
+        | Supabase Storage (Online)
+        |--------------------------------------------------------------------------
+        |
+        | Disk S3-compatible untuk penyimpanan gambar online. Disk ini hanya
+        | dipakai bila PORTAL_UPLOAD_DISK=supabase; default lokal tetap
+        | memakai disk "uploads" di public/uploads.
+        |
+        */
+
+        'supabase' => [
+            'driver' => 's3',
+            'key' => env('SUPABASE_STORAGE_KEY'),
+            'secret' => env('SUPABASE_STORAGE_SECRET'),
+            'region' => env('SUPABASE_STORAGE_REGION', 'us-east-1'),
+            'bucket' => $supabaseStorageBucket,
+            'url' => env('SUPABASE_STORAGE_PUBLIC_URL')
+                ?: ($supabaseUrl !== '' ? $supabaseUrl.'/storage/v1/object/public/'.$supabaseStorageBucket : null),
+            'endpoint' => env('SUPABASE_STORAGE_ENDPOINT')
+                ?: ($supabaseUrl !== '' ? $supabaseUrl.'/storage/v1/s3' : null),
+            'use_path_style_endpoint' => (bool) env('SUPABASE_STORAGE_USE_PATH_STYLE_ENDPOINT', true),
+            'visibility' => 'public',
+            'throw' => true,
             'report' => false,
         ],
 

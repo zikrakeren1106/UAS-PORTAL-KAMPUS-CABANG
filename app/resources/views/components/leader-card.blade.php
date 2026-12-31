@@ -8,7 +8,7 @@
     <article {{ $attributes->merge(['class' => 'bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex flex-col sm:flex-row items-start gap-gutter-lg h-full']) }}>
         @if (! empty($leader['image']))
             <img
-                src="{{ asset($leader['image']) }}"
+                src="{{ content_image_url($leader['image']) }}"
                 alt="{{ $leader['name'] }}, {{ $leader['role'] }}"
                 class="w-28 h-28 rounded-md object-cover border border-light-outline-variant shrink-0"
                 loading="lazy"

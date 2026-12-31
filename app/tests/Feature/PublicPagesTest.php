@@ -2,10 +2,35 @@
 
 namespace Tests\Feature;
 
+use Database\Seeders\AnnouncementSeeder;
+use Database\Seeders\BranchSeeder;
+use Database\Seeders\FacilitySeeder;
+use Database\Seeders\GalleryItemSeeder;
+use Database\Seeders\NewsSeeder;
+use Database\Seeders\StudyProgramSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class PublicPagesTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // Konten Tugas 8 diuji dari database tanpa UserSeeder; author_id konten
+        // boleh NULL sehingga seeder konten dapat berjalan mandiri.
+        $this->seed([
+            BranchSeeder::class,
+            GalleryItemSeeder::class,
+            NewsSeeder::class,
+            AnnouncementSeeder::class,
+            StudyProgramSeeder::class,
+            FacilitySeeder::class,
+        ]);
+    }
+
     public function test_beranda_menampilkan_seluruh_bagian_utama(): void
     {
         $response = $this->get('/');
@@ -175,11 +200,11 @@ class PublicPagesTest extends TestCase
             $response = $this->get($page);
 
             $response->assertOk();
-            $response->assertSee('href="' . route('profil') . '"', false);
-            $response->assertSee('href="' . route('program-studi') . '"', false);
-            $response->assertSee('href="' . route('galeri') . '"', false);
-            $response->assertSee('href="' . route('berita.index') . '"', false);
-            $response->assertSee('href="' . route('fasilitas') . '"', false);
+            $response->assertSee('href="'.route('profil').'"', false);
+            $response->assertSee('href="'.route('program-studi').'"', false);
+            $response->assertSee('href="'.route('galeri').'"', false);
+            $response->assertSee('href="'.route('berita.index').'"', false);
+            $response->assertSee('href="'.route('fasilitas').'"', false);
             $response->assertSee('Navigasi Portal');
             $response->assertSee('aria-label="Navigasi Utama"', false);
             $response->assertSee('aria-controls="mobile-nav"', false);

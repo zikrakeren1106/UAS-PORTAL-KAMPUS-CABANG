@@ -52,7 +52,7 @@
                 <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
                     <figure class="rounded-lg overflow-hidden border border-light-outline-variant shadow-sm bg-light-surface-container">
                         <img
-                            src="{{ asset($news['image']) }}"
+                            src="{{ content_image_url($news['image']) }}"
                             alt="{{ $news['image_alt'] ?? $news['title'] }}"
                             class="w-full aspect-[16/9] object-cover"
                         >
@@ -100,7 +100,7 @@
                                 class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-sm flex gap-gutter-sm hover:border-light-primary transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
                             >
                                 <img
-                                    src="{{ asset($item['image']) }}"
+                                    src="{{ content_image_url($item['image']) }}"
                                     alt="{{ $item['image_alt'] ?? $item['title'] }}"
                                     class="w-24 h-20 rounded-sm object-cover shrink-0"
                                     loading="lazy"

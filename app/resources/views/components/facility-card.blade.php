@@ -9,7 +9,7 @@
         @if (! empty($facility['image']))
             <div class="aspect-[4/3] w-full overflow-hidden bg-light-surface-container shrink-0">
                 <img
-                    src="{{ asset($facility['image']) }}"
+                    src="{{ content_image_url($facility['image']) }}"
                     alt="{{ $facility['image_alt'] ?? $facility['name'] }}"
                     class="w-full h-full object-cover"
                     loading="lazy"

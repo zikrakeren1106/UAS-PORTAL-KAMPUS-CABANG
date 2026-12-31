@@ -2,7 +2,7 @@
 
 <section class="relative bg-light-primary text-light-on-primary overflow-hidden">
     @if ($image)
-        <img src="{{ asset($image) }}" alt="{{ $imageAlt }}" class="absolute inset-0 w-full h-full object-cover opacity-25">
+        <img src="{{ content_image_url($image) }}" alt="{{ $imageAlt }}" class="absolute inset-0 w-full h-full object-cover opacity-25">
     @endif
 
     <div class="relative z-10 max-w-[1240px] mx-auto px-gutter-md lg:px-gutter-lg py-section-sm lg:py-section flex flex-col gap-gutter-md">

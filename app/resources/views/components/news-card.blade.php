@@ -12,7 +12,7 @@
 <article {{ $attributes->merge(['class' => 'bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full']) }}>
     <a href="{{ $detailUrl }}" class="block w-full h-48 overflow-hidden bg-light-surface-container shrink-0" tabindex="-1" aria-hidden="true">
         <img
-            src="{{ asset($news['image']) }}"
+            src="{{ content_image_url($news['image']) }}"
             alt="{{ $news['image_alt'] ?? $news['title'] }}"
             class="w-full h-48 object-cover"
             loading="lazy"

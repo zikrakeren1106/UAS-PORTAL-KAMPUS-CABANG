@@ -14,7 +14,7 @@
             'description' => $item['description'] ?? ($item['excerpt'] ?? ''),
             'date_long' => $date->translatedFormat('j F Y'),
             'date_short' => $date->translatedFormat('d M Y'),
-            'image' => asset($item['image']),
+            'image' => content_image_url($item['image']),
             'alt' => $item['image_alt'] ?? $item['title'],
         ];
     })->values();

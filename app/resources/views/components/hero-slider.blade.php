@@ -35,7 +35,7 @@
                 class="{{ $heroHeight }} col-start-1 row-start-1 transition-opacity duration-surface-enter ease-surface-enter motion-reduce:transition-none"
             >
                 <img
-                    src="{{ asset($slide['image']) }}"
+                    src="{{ content_image_url($slide['image']) }}"
                     alt="{{ $slide['alt'] }}"
                     class="absolute inset-0 w-full h-full object-cover"
                     @if ($index === 0) fetchpriority="high" @endif

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureUserIsAdmin;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -11,7 +12,16 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Tamu yang mencoba mengakses route terproteksi diarahkan ke halaman login.
+        $middleware->redirectGuestsTo(fn (): string => route('login'));
+
+        // Pengguna yang sudah login dan membuka halaman login diarahkan ke dashboard admin.
+        $middleware->redirectUsersTo(fn (): string => route('admin.dashboard'));
+
+        // Alias middleware khusus admin (mis. manajemen pengguna).
+        $middleware->alias([
+            'admin' => EnsureUserIsAdmin::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
