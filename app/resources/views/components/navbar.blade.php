@@ -71,15 +71,13 @@
         </nav>
 
         <div class="flex items-center gap-gutter-sm shrink-0">
-            <span
-                role="link"
-                aria-disabled="true"
-                title="Portal admin akan tersedia pada tahap pengembangan backend"
-                class="hidden xl:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg opacity-70 cursor-not-allowed"
+            <a
+                href="{{ route('login') }}"
+                class="hidden xl:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change"
             >
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
                 <span>Portal Admin</span>
-            </span>
+            </a>
 
             <button
                 type="button"
@@ -88,7 +86,7 @@
                 aria-expanded="false"
                 aria-controls="mobile-nav"
                 aria-label="Buka menu navigasi"
-                class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change"
+                class="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change"
             >
                 <span class="material-symbols-outlined text-[22px]" x-show="!mobileMenuOpen" aria-hidden="true">menu</span>
                 <span class="material-symbols-outlined text-[22px]" x-show="mobileMenuOpen" x-cloak aria-hidden="true">close</span>
@@ -102,7 +100,7 @@
         x-cloak
         x-transition.origin.top
         aria-label="Navigasi Mobile"
-        class="lg:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-md"
+        class="xl:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-md"
     >
         <ul class="flex flex-col gap-gutter-xs">
             @foreach ($navItems as $item)
@@ -119,6 +117,14 @@
                     </a>
                 </li>
             @endforeach
+            <li>
+                <a
+                    href="{{ route('login') }}"
+                    class="block px-gutter-sm py-gutter-sm rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary transition-colors duration-state-change"
+                >
+                    Portal Admin
+                </a>
+            </li>
         </ul>
     </nav>
 </header>
