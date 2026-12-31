@@ -12,6 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Percayai proxy Vercel agar URL aset dan form memakai HTTPS.
+        $middleware->trustProxies(at: '*');
+
         // Tamu yang mencoba mengakses route terproteksi diarahkan ke halaman login.
         $middleware->redirectGuestsTo(fn (): string => route('login'));
 
